@@ -64,6 +64,6 @@ jobs:
         with:
           tag_name: latest
           name: NerdyPlayer (latest build)
-          body: NerdyPlayer 5.0 - one engine for every video. Download NerdyPlayer.apk below and install it over the old one. Each push rebuilds this file.
+          body: NerdyPlayer 6.0 - calm futuristic UI, cinematic coverflow, new player gestures. Download NerdyPlayer.apk below and install it over the old one. Each push rebuilds this file.
           files: out/NerdyPlayer.apk
           make_latest: true
