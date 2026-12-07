@@ -20,12 +20,9 @@ jobs:
             ROOT=.
           else
             mkdir -p _unz
-            # Prefer the highest versioned zip (e.g. NerdyPlayer-source-v6_0.zip), else the plain one
-            Z=$(ls *.zip | grep -E 'v[0-9]+' | sort -V | tail -1)
-            [ -n "$Z" ] || Z=NerdyPlayer-source.zip
+            Z=NerdyPlayer-source.zip
             [ -f "$Z" ] || Z=$(ls *.zip | head -1)
             echo "Using $Z"
-            echo "ZIPNAME=$Z" >> "$GITHUB_ENV"
             unzip -q -o "$Z" -d _unz
             ROOT=$(dirname "$(find _unz -name settings.gradle | head -1)")
           fi
@@ -67,6 +64,6 @@ jobs:
         with:
           tag_name: latest
           name: NerdyPlayer (latest build)
-          body: NerdyPlayer - built from ${{ env.ZIPNAME }}. Download NerdyPlayer.apk below and install it over the old one. Each push rebuilds this file.
+          body: NerdyPlayer 5.0 - one engine for every video. Download NerdyPlayer.apk below and install it over the old one. Each push rebuilds this file.
           files: out/NerdyPlayer.apk
           make_latest: true
