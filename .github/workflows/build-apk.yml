@@ -20,9 +20,10 @@ jobs:
             ROOT=.
           else
             mkdir -p _unz
-            Z=NerdyPlayer-source.zip
-            [ -f "$Z" ] || Z=$(ls *.zip | head -1)
-            echo "Using $Z"
+            # always build the NEWEST zip in the repo (by name order of upload time is not reliable on GitHub)
+            Z=$(ls -t *.zip | head -1)
+            echo "BUILDING: $Z ($(stat -c %s "$Z") bytes)"
+            ls -l *.zip
             unzip -q -o "$Z" -d _unz
             ROOT=$(dirname "$(find _unz -name settings.gradle | head -1)")
           fi
